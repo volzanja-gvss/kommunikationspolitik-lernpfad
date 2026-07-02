@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kommunikationspolitik der Pear GmbH · Selbstlernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16232B;
+    --ink-soft:#47555B;
+    --paper:#F7F4EE;
+    --card:#FFFFFF;
+    --sand:#EFE6D8;
+    --teal:#2E7D7B;
+    --teal-deep:#20585A;
+    --teal-tint:#E3F0EF;
+    --coral:#D9663D;
+    --coral-tint:#FBE9E1;
+    --green:#3A7D5C;
+    --line:#DED5C4;
+    --shadow: 0 10px 30px -14px rgba(22,35,43,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    margin:0 0 .4em 0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:var(--teal-deep);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--teal-deep);
+    font-weight:600;
+  }
+  .eyebrow.on-dark{color:#9FD6D0;}
+
+  /* ---------- Header / progress ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:var(--ink);
+    color:#EFEAE0;
+    padding:14px 22px;
+    display:flex; align-items:center; gap:18px;
+    box-shadow:var(--shadow);
+  }
+  header.top .brand{
+    display:flex; flex-direction:column; gap:2px; flex:0 0 auto;
+  }
+  header.top .brand b{font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600;}
+  header.top .brand span{font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:#9FB0B4; letter-spacing:.06em;}
+  .progress-wrap{flex:1; display:flex; align-items:center; gap:12px; max-width:520px;}
+  .progress-track{flex:1; height:8px; border-radius:99px; background:#26383F; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg,var(--teal),#5FBBB4); width:0%; transition:width .5s ease;}
+  .progress-label{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:#C9DAD9; white-space:nowrap;}
+  .header-nav{display:flex; gap:6px; margin-left:auto;}
+  .header-nav button{
+    background:none; border:1px solid #33474E; color:#CFE0DE; font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem; padding:6px 10px; border-radius:99px; cursor:pointer;
+  }
+  .header-nav button.active{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .header-nav button.done::before{content:"✓ "; color:#8FE3B8;}
+
+  /* ---------- Layout ---------- */
+  .shell{max-width:920px; margin:0 auto; padding:36px 22px 90px;}
+  section.view{display:none;}
+  section.view.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- Hero / intro ---------- */
+  .hero{padding:6px 0 10px;}
+  .hero h1{font-size:2.15rem; max-width:14ch; margin-bottom:.25em;}
+  .hero p.lede{font-size:1.05rem; color:var(--ink-soft); max-width:60ch;}
+  .scenario{
+    background:var(--card); border:1px solid var(--line); border-left:5px solid var(--teal);
+    border-radius:10px; padding:20px 22px; margin:22px 0; box-shadow:var(--shadow);
+  }
+  .scenario h4{font-size:.95rem; margin-bottom:.5em;}
+  .howto{
+    background:var(--teal-tint); border-radius:10px; padding:18px 22px; margin:22px 0;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px;
+  }
+  .howto .item b{display:block; font-family:'Fraunces',serif; font-size:1.4rem; color:var(--teal-deep);}
+  .howto .item span{font-size:.85rem; color:var(--ink-soft);}
+
+  .chapter-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:26px;}
+  .chapter-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
+    cursor:pointer; transition:transform .18s ease, box-shadow .18s ease; position:relative; overflow:hidden;
+  }
+  .chapter-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+  .chapter-card .num{font-family:'Fraunces',serif; font-size:2.3rem; color:var(--sand); position:absolute; top:8px; right:16px; font-weight:700;}
+  .chapter-card h3{font-size:1.1rem; margin-bottom:.3em; max-width:80%;}
+  .chapter-card p{font-size:.88rem; color:var(--ink-soft); margin:0 0 12px;}
+  .chapter-card .meta{display:flex; gap:10px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:.7rem; color:var(--teal-deep);}
+  .badge-done{background:var(--green); color:#fff; padding:2px 9px; border-radius:99px; font-size:.68rem; font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- Chapter chrome ---------- */
+  .chapter-head{display:flex; align-items:baseline; gap:14px; margin-bottom:6px;}
+  .chapter-head .chap-num{font-family:'Fraunces',serif; font-size:2.6rem; color:var(--teal); font-weight:700; line-height:1;}
+  .chapter-head h2{font-size:1.7rem; margin:0;}
+  .chapter-sub{color:var(--ink-soft); margin:0 0 20px; font-size:1rem;}
+
+  .goals{
+    background:var(--sand); border-radius:10px; padding:14px 18px; margin:18px 0 26px;
+  }
+  .goals .eyebrow{margin-bottom:8px; display:block;}
+  .goals label{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; padding:4px 0; color:var(--ink-soft);}
+  .goals input[type=checkbox]{margin-top:3px; accent-color:var(--teal);}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:20px 0;
+  }
+  .card h4{font-size:1.02rem; margin-bottom:.6em; color:var(--teal-deep);}
+  .card.warn{border-left:5px solid var(--coral); background:var(--coral-tint);}
+  .card.warn h4{color:#A6421E;}
+
+  .task{
+    border:1px dashed var(--teal); border-radius:12px; padding:20px 22px; margin:22px 0; background:#FFFFFF;
+  }
+  .task .tag{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.08em;
+    text-transform:uppercase; background:var(--teal); color:#fff; padding:3px 10px; border-radius:99px; margin-bottom:10px;
+  }
+  .task textarea, .task input[type=text]{
+    width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-family:'IBM Plex Sans',sans-serif;
+    font-size:.92rem; color:var(--ink); background:#FCFBF8; resize:vertical;
+  }
+  .task textarea{min-height:90px;}
+  .task select{
+    border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-family:'IBM Plex Sans',sans-serif; font-size:.85rem; background:#FCFBF8;
+  }
+  .field-row{margin:10px 0;}
+  .field-row label{display:block; font-size:.82rem; color:var(--ink-soft); margin-bottom:5px; font-weight:600;}
+  .field-row.pair{display:flex; gap:10px; align-items:flex-start;}
+  .field-row.pair input{flex:1;}
+
+  details.hint, details.solution{
+    margin-top:12px; border-radius:8px; overflow:hidden; border:1px solid var(--line);
+  }
+  details.hint summary, details.solution summary{
+    cursor:pointer; padding:9px 14px; font-size:.82rem; font-weight:600; list-style:none; display:flex; align-items:center; gap:8px;
+  }
+  details.hint summary{background:#F1EEE6; color:var(--ink-soft);}
+  details.solution summary{background:var(--teal-tint); color:var(--teal-deep);}
+  details.hint summary::before{content:"💡";}
+  details.solution summary::before{content:"🔓";}
+  details[open] summary{border-bottom:1px solid var(--line);}
+  details .inner{padding:12px 16px; font-size:.87rem; color:var(--ink-soft); background:#FCFBF8;}
+  details .inner p{margin:.4em 0;}
+  details .inner ul{margin:.4em 0; padding-left:1.2em;}
+
+  /* ---------- Charts (css bars) ---------- */
+  .chart{margin:14px 0;}
+  .chart .chart-title{font-size:.82rem; font-weight:600; color:var(--ink-soft); margin-bottom:2px;}
+  .chart .chart-sub{font-size:.74rem; color:#8B968E; margin-bottom:10px;}
+  .bar-row{display:grid; grid-template-columns:150px 1fr 92px; align-items:center; gap:10px; padding:5px 0;}
+  .bar-label{font-size:.78rem; color:var(--ink-soft);}
+  .bar-track{background:#EEE9DE; border-radius:6px; height:14px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--teal); border-radius:6px 0 0 6px;}
+  .bar-fill.alt{background:#8FB8C7;}
+  .bar-value{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--ink); display:flex; gap:6px; align-items:center; justify-content:flex-end;}
+  .delta{font-size:.66rem; padding:1px 6px; border-radius:99px;}
+  .delta.pos{background:#E3F1E9; color:var(--green);}
+  .delta.neg{background:var(--coral-tint); color:#A6421E;}
+  .chart-grid-2{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  @media (max-width:720px){.chart-grid-2{grid-template-columns:1fr;} .bar-row{grid-template-columns:110px 1fr 78px;}}
+
+  /* ---------- Info columns (Kapitel 2, 4) ---------- */
+  .col-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:16px 0;}
+  .col-card{background:#FCFBF8; border:1px solid var(--line); border-radius:10px; padding:16px 18px;}
+  .col-card h5{font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--teal-deep); margin:0 0 10px;}
+  .col-card ul{margin:0; padding-left:1.1em; font-size:.85rem; color:var(--ink-soft);}
+  .col-card li{margin-bottom:4px;}
+
+  .compare-table{width:100%; border-collapse:collapse; margin:16px 0; font-size:.85rem;}
+  .compare-table th{background:var(--teal); color:#fff; padding:10px 12px; text-align:left; font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em;}
+  .compare-table td{padding:10px 12px; vertical-align:top; border-bottom:1px solid var(--line); color:var(--ink-soft);}
+  .compare-table tr:nth-child(odd) td{background:#FCFBF8;}
+  .compare-table td b{color:var(--ink);}
+
+  /* ---------- Legal card (Kapitel 5) ---------- */
+  .law-card{background:var(--ink); color:#EFEAE0; border-radius:12px; padding:24px 26px; margin:20px 0;}
+  .law-card h4{color:#9FD6D0; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; margin-bottom:14px;}
+  .law-card ol{margin:0; padding-left:1.3em;}
+  .law-card li{margin-bottom:9px; font-size:.88rem; color:#D8D2C4;}
+  .video-link{
+    display:inline-flex; align-items:center; gap:8px; background:var(--coral); color:#fff; text-decoration:none;
+    padding:9px 16px; border-radius:99px; font-size:.85rem; font-weight:600; margin:8px 0 18px;
+  }
+  .video-link::before{content:"▶";}
+
+  .quote-card{background:#FCFBF8; border:1px solid var(--line); border-left:5px solid var(--ink); border-radius:10px; padding:16px 18px; margin:10px 0; font-size:.88rem; color:var(--ink-soft); font-style:italic;}
+  .quote-card b{font-style:normal; color:var(--ink); display:block; margin-bottom:4px; font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; font-style:normal;}
+
+  /* mindmap */
+  .mindmap{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px; margin:20px 0;}
+  .mindmap-center{
+    width:190px; margin:0 auto 22px; text-align:center; background:var(--ink); color:#fff; border-radius:99px;
+    padding:18px 10px; font-family:'Fraunces',serif; font-weight:600; font-size:.95rem; box-shadow:var(--shadow);
+  }
+  .mindmap-nodes{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px;}
+  .node{
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px; cursor:pointer; background:#FCFBF8;
+    transition:background .15s ease;
+  }
+  .node:hover{background:var(--teal-tint);}
+  .node .node-tag{font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--teal-deep); text-transform:uppercase; letter-spacing:.05em;}
+  .node .node-title{font-family:'Fraunces',serif; font-weight:600; font-size:1rem; margin:3px 0 6px;}
+  .node .node-body{display:none; font-size:.82rem; color:var(--ink-soft);}
+  .node.open .node-body{display:block;}
+  .checklist{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:8px;}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; font-size:.88rem; color:var(--ink-soft);}
+  .checklist input{margin-top:3px; accent-color:var(--teal);}
+
+  /* ---------- Footer nav ---------- */
+  .chapter-footer{display:flex; justify-content:space-between; align-items:center; margin-top:34px; gap:14px; flex-wrap:wrap;}
+  .btn{
+    border:none; border-radius:99px; padding:12px 22px; font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:.9rem; cursor:pointer;
+  }
+  .btn.primary{background:var(--teal); color:#fff;}
+  .btn.primary:hover{background:var(--teal-deep);}
+  .btn.ghost{background:none; border:1px solid var(--line); color:var(--ink-soft);}
+  .btn.ghost:hover{border-color:var(--teal);}
+  .mark-done{display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--ink-soft);}
+  .mark-done input{accent-color:var(--green); width:18px; height:18px;}
+
+  /* ---------- Finish view ---------- */
+  .finish{text-align:center; padding:40px 0;}
+  .finish h2{font-size:2rem;}
+  .finish p{color:var(--ink-soft); max-width:50ch; margin:10px auto 26px;}
+
+  /* ---------- Update callouts ---------- */
+  .update-note{
+    display:flex; gap:10px; align-items:flex-start; background:#FBF3E3; border:1px solid #E9D9AE;
+    border-radius:10px; padding:12px 16px; margin:10px 0; font-size:.82rem; color:#7A5B12;
+  }
+  .update-note b{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; font-family:'IBM Plex Mono',monospace; margin-bottom:3px; color:#8A6414;}
+  .optional-flag{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:.66rem; text-transform:uppercase; letter-spacing:.06em;
+    background:#EDEAE2; color:#8B968E; padding:2px 9px; border-radius:99px; margin-left:8px;
+  }
+
+  /* ---------- Quiz ---------- */
+  .quiz{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:22px 0;}
+  .quiz .quiz-head{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+  .quiz .quiz-head h4{margin:0; color:var(--teal-deep);}
+  .quiz-score{font-family:'IBM Plex Mono',monospace; font-size:.78rem; color:var(--ink-soft); margin-bottom:14px;}
+  .quiz-q{margin:18px 0; padding-top:16px; border-top:1px solid var(--line);}
+  .quiz-q:first-of-type{border-top:none; padding-top:0;}
+  .quiz-q p.q-text{font-size:.9rem; font-weight:600; margin:0 0 10px; color:var(--ink);}
+  .quiz-opts{display:grid; gap:8px;}
+  .quiz-opt{
+    text-align:left; border:1px solid var(--line); background:#FCFBF8; border-radius:8px; padding:9px 14px;
+    font-family:'IBM Plex Sans',sans-serif; font-size:.85rem; color:var(--ink-soft); cursor:pointer; transition:all .15s ease;
+  }
+  .quiz-opt:hover:not(:disabled){border-color:var(--teal); background:var(--teal-tint);}
+  .quiz-opt:disabled{cursor:default;}
+  .quiz-opt.correct{background:#E3F1E9; border-color:var(--green); color:var(--green); font-weight:600;}
+  .quiz-opt.wrong{background:var(--coral-tint); border-color:var(--coral); color:#A6421E; font-weight:600;}
+  .quiz-explain{display:none; font-size:.82rem; color:var(--ink-soft); background:#F1EEE6; border-radius:8px; padding:10px 12px; margin-top:8px;}
+  .quiz-explain.show{display:block;}
+
+  /* ---------- Calculation check ---------- */
+  .calc{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:22px 0;}
+  .calc-item{margin:16px 0; padding-top:16px; border-top:1px solid var(--line);}
+  .calc-item:first-of-type{border-top:none; padding-top:0;}
+  .calc-item p{font-size:.88rem; margin:0 0 10px; color:var(--ink);}
+  .calc-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .calc-row input{border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-family:'IBM Plex Mono',monospace; font-size:.85rem; width:180px; background:#FCFBF8;}
+  .calc-row button{border:none; background:var(--teal); color:#fff; border-radius:8px; padding:8px 16px; font-weight:600; cursor:pointer; font-size:.83rem;}
+  .calc-row button:hover{background:var(--teal-deep);}
+  .calc-result{font-family:'IBM Plex Mono',monospace; font-size:.83rem; font-weight:600;}
+  .calc-result.ok{color:var(--green);}
+  .calc-result.bad{color:#A6421E;}
+  .calc-explain{display:none; font-size:.82rem; color:var(--ink-soft); background:#F1EEE6; border-radius:8px; padding:10px 12px; margin-top:10px;}
+  .calc-explain.show{display:block;}
+
+  ::selection{background:var(--teal-tint);}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important;}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><b>Pear GmbH</b><span>KOMMUNIKATIONSPOLITIK · BPE 8.5</span></div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 4 Kapitel</div>
+  </div>
+  <nav class="header-nav" id="headerNav"></nav>
+</header>
+
+<div class="shell">
+
+  <!-- ============ START ============ -->
+  <section class="view active" data-view="start">
+    <div class="hero">
+      <span class="eyebrow">Selbstlernpfad · ca. 100 Minuten</span>
+      <h1>Kommunikationspolitik der Pear GmbH</h1>
+      <p class="lede">Vom ersten Werbeplan bis zum Umgang mit einem aggressiven Konkurrenten: Dieser Lernpfad begleitet die komplette Kommunikationspolitik rund um die Markteinführung der PearGlasses. Kapitel 1 wiederholt kurz, was ihr bereits erarbeitet habt – Kapitel 2 bis 5 vertiefen die nächsten Schritte.</p>
+    </div>
+
+    <div class="scenario">
+      <h4>Ausgangssituation</h4>
+      <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">Du bist Teil des Marketingteams der Pear GmbH und hast bereits einen Werbeplan zur Markteinführung der PearGlasses entwickelt. Jetzt geht es weiter: Ein Teammitglied ist überzeugt, dass klassische Werbemedien allein nicht ausreichen. Andere im Team setzen auf Public Relations, Sponsoring und Influencer – und ein Konkurrent testet gerade die Grenzen des lauteren Wettbewerbs. Du bringst in jedem Kapitel eine Teilentscheidung voran.</p>
+    </div>
+
+    <div class="howto">
+      <div class="item"><b>5</b><span>Kapitel, unabhängig voneinander bearbeitbar</span></div>
+      <div class="item"><b>💡</b><span>Tipps, wenn du nicht weiterkommst</span></div>
+      <div class="item"><b>🔓</b><span>Musterlösungen zum Vergleichen – nicht zum Abschreiben</span></div>
+      <div class="item"><b>⬇</b><span>Am Ende: eigene Antworten als Datei sichern</span></div>
+    </div>
+
+    <div class="chapter-grid" id="chapterGrid"></div>
+  </section>
+
+  <!-- ============ KAPITEL 1 ============ -->
+  <section class="view" data-view="k1">
+    <div class="chapter-head"><span class="chap-num">01</span><h2>Werbeplan – Wiederholung</h2></div>
+    <p class="chapter-sub">Wie soll die Pear GmbH ihre VR-Brille bestmöglich bewerben?</p>
+
+    <div class="goals">
+      <span class="eyebrow">Zur Erinnerung – das konntest du bereits</span>
+      <label><input type="checkbox"> die Aufgaben und Instrumente der Kommunikationspolitik beschreiben.</label>
+      <label><input type="checkbox"> Werbeträger nennen und vergleichen.</label>
+      <label><input type="checkbox"> Werbegrundsätze nennen und anwenden.</label>
+      <label><input type="checkbox"> einen Werbeplan erstellen.</label>
+    </div>
+
+    <div class="scenario">
+      <h4>Kurz zur Erinnerung</h4>
+      <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">Ihr habt für die Markteinführung der PearGlasses bereits einen vollständigen Werbeplan entwickelt: Werbeziel, Zielgruppe, Streugebiet und -zeit, Werbebotschaft, Werbeträger und -mittel sowie das Werbebudget. Dieses Kapitel wiederholt die Kernbegriffe kurz, bevor es in Kapitel 2–5 um weitere Kommunikationsinstrumente geht.</p>
+    </div>
+
+    <div class="mindmap">
+      <div class="mindmap-center">Werbeplan</div>
+      <div class="mindmap-nodes" id="mindmapK1"></div>
+    </div>
+
+    <div class="task">
+      <span class="tag">Wiederholungsaufgabe 1 · Zuordnung</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Ordne jeder Leitfrage den passenden Baustein des Werbeplans zu.</p>
+      <div id="k1_rows"></div>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <ul>
+          <li>Für welches Produkt wird geworben? → <b>Werbeobjekt</b></li>
+          <li>Warum wird geworben? → <b>Werbeziel</b></li>
+          <li>Wer soll erreicht werden? → <b>Streukreis</b></li>
+          <li>In welchem Gebiet wird geworben? → <b>Streugebiet</b></li>
+          <li>In welchem Zeitraum wird geworben? → <b>Streuzeit</b></li>
+          <li>Welche Aussage soll vermittelt werden? → <b>Werbebotschaft</b></li>
+          <li>Über welches Medium wird geworben? → <b>Werbeträger</b></li>
+          <li>Wie wird die Werbung konkret gestaltet? → <b>Werbemittel</b></li>
+          <li>Wie hoch ist das Budget? → <b>Werbeetat</b></li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="calc" id="calc_k1"></div>
+
+    <div class="quiz" id="quiz_k1"></div>
+
+    <div class="chapter-footer">
+      <button class="btn ghost" onclick="showView('start')">← Übersicht</button>
+      <label class="mark-done"><input type="checkbox" data-chapter-done="k1" onchange="toggleDone('k1', this.checked)"> Kapitel als erledigt markieren</label>
+      <button class="btn primary" onclick="showView('k2')">Weiter zu Kapitel 2 →</button>
+    </div>
+  </section>
+
+  <!-- ============ KAPITEL 2 ============ -->
+  <section class="view" data-view="k2">
+    <div class="chapter-head"><span class="chap-num">02</span><h2>Kommunikation im E-Commerce</h2></div>
+    <p class="chapter-sub">Wie kann die Pear GmbH im Internet auf sich aufmerksam machen?</p>
+
+    <div class="goals">
+      <span class="eyebrow">Nach diesem Kapitel kannst du</span>
+      <label><input type="checkbox"> die Instrumente des Onlinemarketings darstellen und beurteilen.</label>
+    </div>
+
+    <div class="scenario">
+      <h4>Ausgangssituation – Fortsetzung</h4>
+      <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">Ein Mitglied deines Teams ist der Meinung, dass klassische Werbemedien für ein Produkt wie die PearGlasses nicht ausreichen, ggf. sogar ungeeignet sind. Moderne Wege der Kommunikation müssten berücksichtigt werden, schließlich wächst die Bedeutung des E-Commerce beständig. Prüfe diese Meinung anhand der Daten unten.</p>
+    </div>
+
+    <div class="card">
+      <h4>Material 1 · Deutschlands Werbemarkt im Wandel</h4>
+      <div class="chart-grid-2">
+        <div class="chart">
+          <div class="chart-title">Bruttowerbeumsätze Jan–Okt 2025</div>
+          <div class="chart-sub">in Mio. €, Veränderung ggü. Vorjahr · Quelle: Nielsen via ARD MEDIA</div>
+          <div id="chartTV"></div>
+        </div>
+        <div class="chart">
+          <div class="chart-title">Netto-Werbeeinnahmen 2021</div>
+          <div class="chart-sub">in Mrd. €, Veränderung ggü. 2020 · Quelle: ZAW</div>
+          <div id="chartMarkt"></div>
+          <div class="update-note"><span>📌</span><div><b>Stand aktualisiert</b>2024 lag der gesamte Netto-Werbemarkt bereits bei 26,8 Mrd. € – Internetwerbung wuchs auf 13,95 Mrd. € (+9 %) und macht damit erstmals <b>über 50 %</b> aller Werbeeinnahmen aus. Der Trend aus der Grafik hat sich also noch verstärkt. (Quelle: ZAW-Jahresbilanz 2024)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Material 2 · Wachstum des App-Markts <span class="optional-flag">Zusatzmaterial</span></h4>
+      <div class="chart">
+        <div class="chart-sub">Weltweite Ausgaben für Apps, in Mrd. $ · Quelle: Statista Digital Market Outlook</div>
+        <div id="chartApps"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Material 3 · Instrumente der Kommunikation im E-Commerce</h4>
+      <div class="col-grid">
+        <div class="col-card">
+          <h5>Online-Kommunikation</h5>
+          <ul><li>Eigene Website</li><li>E-Mail</li><li>Displays, Werbebanner auf Websites</li><li>Affiliate-Marketing</li><li>Suchmaschinenwerbung</li></ul>
+        </div>
+        <div class="col-card">
+          <h5>Social Media</h5>
+          <ul><li>Soziale Netzwerke</li><li>Media-Sharing-Plattformen</li><li>Blogs</li><li>Foren / Communities</li><li>Bewertungsportale</li></ul>
+        </div>
+        <div class="col-card">
+          <h5>Mobile</h5>
+          <ul><li>Eigene Apps</li><li>QR-Code-Marketing</li><li>Bluetooth-Marketing</li><li>App-Store-Advertising</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <span class="tag">Aufgabe 1</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Analysiere die Grafiken im Hinblick auf die Meinung deines Teammitglieds: Reichen klassische Werbemedien für die PearGlasses aus?</p>
+      <textarea id="k2_analyse" placeholder="Deine Analyse..."></textarea>
+      <details class="hint"><summary>Tipp</summary><div class="inner">
+        <p>Schau dir die Veränderungsraten an, nicht nur die absoluten Werte: Welches Medium wächst, welches schrumpft? Was bedeutet das für die junge, technikaffine Zielgruppe der PearGlasses?</p>
+      </div></details>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <p>Die Daten stützen die Meinung des Teammitglieds tendenziell: Fernsehen verliert an Bruttoumsatz (−4,2 %), während Online mit +1,3 % wächst und in den Netto-Werbeeinnahmen 2021 bereits die mit Abstand größte Mediengattung ist (11,62 Mrd. €, +16,4 % gegenüber dem Vorjahr) – deutlich vor Fernsehen. Auch der App-Markt wächst seit Jahren kontinuierlich. Klassische Werbung (TV, Print) verliert also relativ an Bedeutung, ist aber mit hoher Reichweite weiterhin relevant. Für die PearGlasses als technikaffines Produkt spricht vieles dafür, Online- und Mobile-Kanäle stark einzubeziehen, klassische Medien aber nicht komplett zu streichen – ein Mix ist sinnvoll.</p>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <span class="tag">Aufgabe 2</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Entwickle insgesamt drei konkrete Vorschläge zur Kommunikationspolitik im Rahmen des E-Commerce für die PearGlasses.</p>
+      <div class="field-row"><label>Vorschlag 1</label><input type="text" id="k2_v1" placeholder="z. B. ..."></div>
+      <div class="field-row"><label>Vorschlag 2</label><input type="text" id="k2_v2" placeholder="z. B. ..."></div>
+      <div class="field-row"><label>Vorschlag 3</label><input type="text" id="k2_v3" placeholder="z. B. ..."></div>
+      <details class="hint"><summary>Tipp</summary><div class="inner">
+        <p>Nutze die drei Spalten aus Material 3 als Ideengeber: einen Vorschlag aus der Online-Kommunikation, einen aus Social Media, einen aus dem Mobile-Bereich.</p>
+      </div></details>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <ul>
+          <li><b>Affiliate-Marketing:</b> Technik- und Gaming-Blogs verlinken die PearGlasses gegen Provision je Verkauf – erreicht direkt kaufbereite Nutzer.</li>
+          <li><b>Social-Media-Kampagne:</b> Kurzvideos auf einer Media-Sharing-Plattform zeigen das VR-Erlebnis aus Nutzersicht, inklusive Bewertungsportal-Verlinkung für Vertrauen.</li>
+          <li><b>Eigene App mit AR-Vorschau:</b> In der Pear-App können Kund:innen die Brille virtuell „anprobieren"; App-Store-Advertising sorgt für Sichtbarkeit beim Kaufmoment.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="quiz" id="quiz_k2"></div>
+
+    <div class="chapter-footer">
+      <button class="btn ghost" onclick="showView('k1')">← Kapitel 1</button>
+      <label class="mark-done"><input type="checkbox" data-chapter-done="k2" onchange="toggleDone('k2', this.checked)"> Kapitel als erledigt markieren</label>
+      <button class="btn primary" onclick="showView('k3')">Weiter zu Kapitel 3 →</button>
+    </div>
+  </section>
+
+  <!-- ============ KAPITEL 3 ============ -->
+  <section class="view" data-view="k3">
+    <div class="chapter-head"><span class="chap-num">03</span><h2>Public Relations, Sponsoring und Salespromotion</h2></div>
+    <p class="chapter-sub">Können PR, Sponsoring und Salespromotion den Verkauf eines Produkts unterstützen?</p>
+
+    <div class="goals">
+      <span class="eyebrow">Nach diesem Kapitel kannst du</span>
+      <label><input type="checkbox"> Ziele und Varianten der Salespromotion beschreiben und auf ihre Eignung überprüfen.</label>
+      <label><input type="checkbox"> Maßnahmen des Public Relations und deren Bedeutung fürs Unternehmen erläutern.</label>
+      <label><input type="checkbox"> Beispiele von Sponsoring nennen und einzelne Maßnahmen konkret beurteilen.</label>
+    </div>
+
+    <div class="scenario">
+      <h4>Ausgangssituation – Fortsetzung</h4>
+      <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">Eurem Team ist es gelungen, ein tragfähiges Werbekonzept zu entwickeln. Werbung allein garantiert aber keinen langfristigen Erfolg. Deshalb sollen weitere kommunikationspolitische Instrumente geprüft werden.</p>
+    </div>
+
+    <table class="compare-table">
+      <tr><th>Sales Promotion</th><th>Public Relations</th><th>Sponsoring</th></tr>
+      <tr>
+        <td><b>Definition:</b> Unterstützt die Werbemaßnahmen dort, wo das Produkt verkauft wird.</td>
+        <td><b>Definition:</b> Maßnahmen, um den eigenen Bekanntheitsgrad zu fördern oder das Image zu verbessern.</td>
+        <td><b>Definition:</b> Öffentlichkeitswirksame finanzielle Unterstützung von Institutionen, Personen, Projekten.</td>
+      </tr>
+      <tr>
+        <td><b>Ziel:</b> Information am Ort des Verkaufs, dadurch Umsatzsteigerung.</td>
+        <td><b>Ziel:</b> Positives Image, Bekanntheit, Vertrauen und Glaubwürdigkeit.</td>
+        <td><b>Ziel:</b> Bekanntheit steigern, Image auf- und ausbauen, besondere Zielgruppen erreichen.</td>
+      </tr>
+      <tr>
+        <td><b>Beispiele:</b> Schulung des Verkaufspersonals, Produktvorführungen, Verkaufsveranstaltungen, Preisausschreiben.</td>
+        <td><b>Beispiele:</b> Tag der offenen Tür, Pressekonferenzen, Berichte in der Tagespresse, Auftritte in sozialen Medien.</td>
+        <td><b>Beispiele:</b> Sport-, Kultur-, Wissenschafts- oder Umweltsponsoring.</td>
+      </tr>
+    </table>
+
+    <div class="task">
+      <span class="tag">Partneraufgabe</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Entwickle für die Pear GmbH insgesamt fünf verschiedene, konkrete Vorschläge. Stelle sie danach einem Lernpartner vor – dieser ordnet sie den drei Bereichen zu. Arbeitest du gerade allein, ordne selbst zu und vergleiche später mit der Musterlösung.</p>
+      <div id="k3_rows"></div>
+      <details class="hint"><summary>Tipp</summary><div class="inner">
+        <p>Denk an die drei Kategorien der Sales Promotion aus dem Material (Außendienst-, Händler-, Verbraucherpromotion) sowie an typische PR- und Sponsoring-Formate für ein Technikprodukt wie die PearGlasses.</p>
+      </div></details>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <ul>
+          <li>Kostenlose Testtage der PearGlasses in ausgewählten Elektronikmärkten → <b>Sales Promotion</b></li>
+          <li>Pressekonferenz zur Markteinführung mit Live-Demo für Journalist:innen → <b>Public Relations</b></li>
+          <li>Unterstützung eines E-Sport-Turniers, das ausschließlich mit PearGlasses gespielt wird → <b>Sponsoring</b></li>
+          <li>Schulung des Verkaufspersonals im Handel zur Vorführung der VR-Funktionen → <b>Sales Promotion</b></li>
+          <li>Tag der offenen Tür im Entwicklungslabor der Pear GmbH → <b>Public Relations</b></li>
+        </ul>
+      </div></details>
+    </div>
+
+    <div class="quiz" id="quiz_k3"></div>
+
+    <div class="chapter-footer">
+      <button class="btn ghost" onclick="showView('k2')">← Kapitel 2</button>
+      <label class="mark-done"><input type="checkbox" data-chapter-done="k3" onchange="toggleDone('k3', this.checked)"> Kapitel als erledigt markieren</label>
+      <button class="btn primary" onclick="showView('k4')">Weiter zu Kapitel 4 →</button>
+    </div>
+  </section>
+
+  <!-- ============ KAPITEL 4 ============ -->
+  <section class="view" data-view="k4">
+    <div class="chapter-head"><span class="chap-num">04</span><h2>Influencer Marketing und Product-Placement</h2></div>
+    <p class="chapter-sub">Wie können wir die PearGlasses bestmöglich vermarkten?</p>
+
+    <div class="goals">
+      <span class="eyebrow">Nach diesem Kapitel kannst du</span>
+      <label><input type="checkbox"> Product Placement und Influencer Marketing definieren, ihre Einsatzbereiche, Chancen und Risiken erörtern.</label>
+      <label><input type="checkbox"> beide Instrumente rechtlich einordnen und eine begründete Handlungsempfehlung geben.</label>
+      <label><input type="checkbox"> deine eigenen Kaufgewohnheiten reflektieren und die Einflussnahme von Influencern kritisch einordnen.</label>
+    </div>
+
+    <div class="scenario">
+      <h4>Ausgangssituation – Fortsetzung</h4>
+      <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">Das Team ist sich einig: Die PearGlasses müssen für die Altersgruppe 12 bis 24 besonders beworben werden. Kollegin Özlem setzt sich stark für Influencer-Marketing ein. Ein anderes Teammitglied bringt Product Placement ins Spiel.</p>
+    </div>
+
+    <div class="card">
+      <h4>Material 1 · Die Instrumente im Vergleich</h4>
+      <div class="col-grid">
+        <div class="col-card">
+          <h5>Influencer-Marketing</h5>
+          <ul>
+            <li>Unternehmen setzen gezielt Meinungsmacher:innen ein, die bei der Zielgruppe Ansehen, Einfluss und Reichweite besitzen.</li>
+            <li>Soll auch das Image des Produkts bzw. der Marke verbessern.</li>
+            <li><b>Rechtlich:</b> Erhalten Influencer Honorar oder Gratisprodukte, müssen Posts entsprechend gekennzeichnet werden, z. B. „sponsored by".</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <h5>Product Placement</h5>
+          <ul>
+            <li>Produkte, Marken oder Dienstleistungen werden gezielt in die Handlung von Filmen, Serien, Videospielen oder Musikvideos eingebunden.</li>
+            <li>Erfolgt gegen Bezahlung, ohne dass Konsument:innen es unmittelbar als Werbung erkennen.</li>
+            <li><b>Rechtlich zulässig, wenn:</b> deutlich darauf hingewiesen wird, keine unmittelbare Kaufaufforderung erfolgt und es sich nicht um Nachrichten- oder Kindersendungen handelt.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Material 2 · Statistiken zum Influencer-Markt</h4>
+      <div class="chart-grid-2">
+        <div class="chart">
+          <div class="chart-title">Geschätztes Wachstum des Influencer-Marketing-Markts</div>
+          <div class="chart-sub">weltweit, in Mrd. $ (Prognose Stand 2021)</div>
+          <div id="chartInfGrowth"></div>
+          <div class="update-note"><span>📌</span><div><b>Stand aktualisiert</b>Die Prognose war zu vorsichtig: Aktuelle Schätzungen für 2025 liegen bei rund <b>32–33 Mrd. $</b> statt der hier prognostizierten 22,2 Mrd. $ – der Markt ist noch schneller gewachsen.</div></div>
+        </div>
+        <div class="chart">
+          <div class="chart-title">Für welche Ziele eignet sich Product Placement?</div>
+          <div class="chart-sub">Anteil der Befragten in %, Quelle: Initiative Media</div>
+          <div id="chartPP"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Material 3 · Umfrage: Jugendliche zu Influencern</h4>
+      <div class="chart-sub" style="margin-bottom:10px;">12- bis 19-Jährige in Deutschland, „stimme voll und ganz zu" / „stimme weitgehend zu" · JIM-Studie 2023</div>
+      <div id="chartJugend"></div>
+    </div>
+
+    <div class="task">
+      <span class="tag">Aufgabe 1 · Entscheidung</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Aus Kostengründen soll nur eines der beiden Instrumente eingesetzt werden. Beurteile: Influencer-Marketing oder Product Placement – und warum?</p>
+      <div class="field-row">
+        <label>Meine Entscheidung</label>
+        <select id="k4_entscheidung" style="width:100%;">
+          <option value="">– bitte wählen –</option>
+          <option value="influencer">Influencer-Marketing</option>
+          <option value="placement">Product Placement</option>
+        </select>
+      </div>
+      <textarea id="k4_begruendung" placeholder="Begründe deine Entscheidung..."></textarea>
+      <details class="hint"><summary>Tipp</summary><div class="inner">
+        <p>Denk an die Zielgruppe (12–24 Jahre) und an die Umfragewerte: Wie stark reagieren Jugendliche tatsächlich auf Influencer-Empfehlungen? Wie gut lässt sich eine VR-Brille überhaupt glaubwürdig in eine Film- oder Serienhandlung einbauen?</p>
+      </div></details>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <p>Influencer-Marketing ist für die PearGlasses die naheliegendere Wahl. Die Zielgruppe (12–24 Jahre) ist über klassische Medien kaum noch zu erreichen, während der Influencer-Markt seit Jahren zweistellig wächst. Zwar geben nur 16 % der Jugendlichen an, „schon einmal" wegen einer Influencer-Empfehlung gekauft zu haben – trotzdem ist die Reichweite direkt in der Zielgruppe deutlich höher als bei Product Placement, das aufwändiger zu produzieren und schwerer zu kontrollieren ist (Abhängigkeit von Filmproduktionen). Zudem lässt sich Influencer-Marketing gezielter auf VR-/Gaming-affine Creator zuschneiden.</p>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <span class="tag">Aufgabe 2 · Konkreter Vorschlag</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Entwickle einen möglichst konkreten Vorschlag, auf welche Weise dieses Instrument eingesetzt werden soll.</p>
+      <textarea id="k4_vorschlag" placeholder="Dein Vorschlag..."></textarea>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <p>Kooperation mit drei bis fünf Gaming- und Tech-Creator:innen (10.000–100.000 Follower, hohe Interaktionsraten) auf einer Video-Plattform: Sie testen die PearGlasses eine Woche lang, veröffentlichen ein ehrliches Review und ein gemeinsames Multiplayer-Erlebnis. Posts werden klar mit „bezahlte Partnerschaft" gekennzeichnet. Ergänzend erhalten Follower über einen individuellen Rabattcode einen Kaufanreiz, was gleichzeitig die Erfolgsmessung ermöglicht.</p>
+      </div></details>
+    </div>
+
+    <div class="quiz" id="quiz_k4"></div>
+
+    <div class="chapter-footer">
+      <button class="btn ghost" onclick="showView('k3')">← Kapitel 3</button>
+      <label class="mark-done"><input type="checkbox" data-chapter-done="k4" onchange="toggleDone('k4', this.checked)"> Kapitel als erledigt markieren</label>
+      <button class="btn primary" onclick="showView('k5')">Weiter zu Kapitel 5 →</button>
+    </div>
+  </section>
+
+  <!-- ============ KAPITEL 5 ============ -->
+  <section class="view" data-view="k5">
+    <div class="chapter-head"><span class="chap-num">05</span><h2>Vergleichende und irreführende Werbung</h2></div>
+    <p class="chapter-sub">Wie weit darf Werbung gehen?</p>
+
+    <div class="goals">
+      <span class="eyebrow">Nach diesem Kapitel kannst du</span>
+      <label><input type="checkbox"> vergleichende und irreführende Werbung nach dem UWG unterscheiden.</label>
+      <label><input type="checkbox"> beurteilen, ob Werbemaßnahmen gemäß UWG erlaubt sind.</label>
+    </div>
+
+    <a class="video-link" href="https://www.youtube.com/results?search_query=Samsung+Galaxy+Join+the+flip+side" target="_blank" rel="noopener">Samsung Galaxy: „Join the flip side" ansehen</a>
+
+    <div class="scenario">
+      <h4>Ausgangssituation</h4>
+      <p style="margin:0 0 12px; color:var(--ink-soft); font-size:.92rem;">Vier Monate nach der erfolgreichen Einführung der PearGlasses wird es turbulent: Konkurrent Visio Dream GmbH hat eine neue VR-Brillen-Generation auf den Markt gebracht und wirbt aggressiv. Prüfe, ob die Pear GmbH juristisch dagegen vorgehen kann.</p>
+      <div class="quote-card"><b>Werbemaßnahme 1</b>„Unsere VR-Brille ist ein absolutes Spitzenmodell und bietet eine mindestens 20 % stärkere Auflösung als vergleichbare Konkurrenzprodukte." Dabei wird ein klar erkennbares Bild der PearGlasses eingeblendet.</div>
+      <div class="quote-card"><b>Werbemaßnahme 2</b>„Nur unsere Entwicklungsingenieure sind auf dem neuesten Stand und kreativ genug, Ihnen das beste Spielerlebnis zu gewährleisten. Da kann die verschlafene Konkurrenz nicht mithalten." Dazu zeigt eine Filmsequenz zwei ältere, schlecht gekleidete Personen vor alten PCs, die gähnen – im Hintergrund das Logo der Pear GmbH.</div>
+    </div>
+
+    <div class="law-card">
+      <h4>§ 6 UWG · Vergleichende Werbung</h4>
+      <p style="margin:0 0 12px; font-size:.86rem; color:#B9C4C0;">(1) Vergleichende Werbung ist jede Werbung, die unmittelbar oder mittelbar einen Mitbewerber oder dessen Waren/Dienstleistungen erkennbar macht.<br>(2) Unlauter handelt, wer vergleichend wirbt, wenn der Vergleich:</p>
+      <ol>
+        <li>sich nicht auf Waren/Dienstleistungen für den gleichen Bedarf bezieht,</li>
+        <li>nicht objektiv auf eine oder mehrere wesentliche, relevante, nachprüfbare und typische Eigenschaften oder den Preis bezogen ist,</li>
+        <li>zu einer Gefahr von Verwechslungen mit einem Mitbewerber führt,</li>
+        <li>den Ruf eines Mitbewerber-Kennzeichens unlauter ausnutzt oder beeinträchtigt,</li>
+        <li>die Waren, Dienstleistungen oder Verhältnisse eines Mitbewerbers herabsetzt oder verunglimpft, oder</li>
+        <li>eine Ware als Imitation einer geschützten Ware darstellt.</li>
+      </ol>
+    </div>
+
+    <div class="task">
+      <span class="tag">Aufgabe 1</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Begründe, ob in den beiden Werbemaßnahmen jeweils eine vergleichende Werbung im Sinne des § 6 UWG vorliegt.</p>
+      <div class="field-row"><label>Werbemaßnahme 1</label><textarea id="k5_a1"></textarea></div>
+      <div class="field-row"><label>Werbemaßnahme 2</label><textarea id="k5_a2"></textarea></div>
+      <details class="hint"><summary>Tipp</summary><div class="inner"><p>Prüfe § 6 Abs. 1: Wird ein Mitbewerber „erkennbar" gemacht – reicht dafür ein eingeblendetes Bild oder ein sichtbares Logo?</p></div></details>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <p><b>Werbemaßnahme 1:</b> Ja, vergleichende Werbung liegt vor – die PearGlasses werden durch das eingeblendete Bild eindeutig erkennbar gemacht (§ 6 Abs. 1 UWG).</p>
+        <p><b>Werbemaßnahme 2:</b> Ja, ebenfalls vergleichende Werbung – auch ohne Nennung des Produktnamens macht das sichtbare Pear-GmbH-Logo den Mitbewerber erkennbar (mittelbare Erkennbarkeit genügt nach § 6 Abs. 1 UWG).</p>
+      </div></details>
+    </div>
+
+    <div class="task">
+      <span class="tag">Aufgabe 2</span>
+      <p style="margin:0 0 10px; font-size:.9rem;">Beurteile, ob die Pear GmbH juristisch gegen diese beiden Werbemaßnahmen vorgehen kann.</p>
+      <div class="field-row"><label>Werbemaßnahme 1</label><textarea id="k5_b1"></textarea></div>
+      <div class="field-row"><label>Werbemaßnahme 2</label><textarea id="k5_b2"></textarea></div>
+      <details class="solution"><summary>Musterlösung anzeigen</summary><div class="inner">
+        <p><b>Werbemaßnahme 1:</b> Vermutlich nicht angreifbar, sofern die „20 % stärkere Auflösung" objektiv nachprüfbar und wahr ist (§ 6 Abs. 2 Nr. 2 UWG) – ein reiner Leistungsvergleich anhand einer messbaren Eigenschaft ist grundsätzlich zulässig.</p>
+        <p><b>Werbemaßnahme 2:</b> Hier kann die Pear GmbH vorgehen. Die Aussage „verschlafene Konkurrenz" sowie die Darstellung müder, unattraktiv wirkender Personen vor dem sichtbaren Pear-Logo setzen das Unternehmen pauschal und nicht nachprüfbar herab – das verstößt gegen § 6 Abs. 2 Nr. 2 (kein objektiver, nachprüfbarer Vergleich) und Nr. 5 UWG (Herabsetzung/Verunglimpfung).</p>
+      </div></details>
+    </div>
+
+    <div class="mindmap">
+      <div class="card" style="margin-top:0;">
+        <span class="tag" style="background:var(--coral);">Aufgabe 3</span>
+        <p style="margin:10px 0 0; font-size:.9rem;">Erstelle eine Präsentation zum Thema „UWG – Verhaltensverbote in der Werbung". Klicke die Bereiche der Mindmap an – sie zeigen dir, was jeweils hineingehört.</p>
+      </div>
+      <div class="mindmap-center">Gesetz gegen den unlauteren Wettbewerb (UWG)</div>
+      <div class="mindmap-nodes" id="mindmapNodes"></div>
+      <ul class="checklist">
+        <li><input type="checkbox"> Ziel eines unverfälschten Wettbewerbs mit §§ 1 und 3 UWG begründet</li>
+        <li><input type="checkbox"> Unzulässige Handlungen aus §§ 4–7 UWG stichwortartig veranschaulicht</li>
+        <li><input type="checkbox"> Zu jedem Paragrafen ein eigenes Beispiel überlegt</li>
+        <li><input type="checkbox"> Rechtsfolgen von Verstößen erläutert</li>
+      </ul>
+    </div>
+
+    <div class="quiz" id="quiz_k5"></div>
+
+    <div class="chapter-footer">
+      <button class="btn ghost" onclick="showView('k4')">← Kapitel 4</button>
+      <label class="mark-done"><input type="checkbox" data-chapter-done="k5" onchange="toggleDone('k5', this.checked)"> Kapitel als erledigt markieren</label>
+      <button class="btn primary" onclick="showView('finish')">Zum Abschluss →</button>
+    </div>
+  </section>
+
+  <!-- ============ FINISH ============ -->
+  <section class="view" data-view="finish">
+    <div class="finish">
+      <span class="eyebrow">Geschafft</span>
+      <h2>Alle vier Kapitel bearbeitet</h2>
+      <p>Lade deine Antworten als Textdatei herunter und bring sie mit, wenn deine Lehrkraft zurück ist – so könnt ihr eure Ergebnisse gemeinsam besprechen.</p>
+      <button class="btn primary" onclick="downloadAnswers()">⬇ Meine Antworten herunterladen</button>
+      <p style="margin-top:26px;"><button class="btn ghost" onclick="showView('start')">← Zurück zur Übersicht</button></p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ---------------- Chapter meta / navigation ---------------- */
+const chapters = [
+  {id:'k1', num:'01', title:'Werbeplan – Wiederholung', teaser:'Kurzer Rückblick auf die Bausteine des Werbeplans, mit Zuordnungs- und Rechenaufgabe.', time:'≈ 15 Min.'},
+  {id:'k2', num:'02', title:'Kommunikation im E-Commerce', teaser:'Reichen klassische Werbemedien noch aus? Analysiere den Werbemarkt und entwickle Online-Vorschläge.', time:'≈ 20 Min.'},
+  {id:'k3', num:'03', title:'PR, Sponsoring & Salespromotion', teaser:'Fünf Vorschläge entwickeln, gemeinsam mit einem Lernpartner den Instrumenten zuordnen.', time:'≈ 15 Min.'},
+  {id:'k4', num:'04', title:'Influencer Marketing & Product Placement', teaser:'Eine Entscheidung treffen: Welches Instrument passt zur Zielgruppe 12–24?', time:'≈ 20 Min.'},
+  {id:'k5', num:'05', title:'Vergleichende & irreführende Werbung', teaser:'Die Werbeaussagen eines Konkurrenten juristisch prüfen und eine Präsentation vorbereiten.', time:'≈ 25 Min.'},
+];
+const state = {done:{k1:false,k2:false,k3:false,k4:false,k5:false}};
+
+function renderStart(){
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = chapters.map(c => `
+    <div class="chapter-card" onclick="showView('${c.id}')">
+      <div class="num">${c.num}</div>
+      <h3>${c.title}</h3>
+      <p>${c.teaser}</p>
+      <div class="meta"><span>${c.time}</span>${state.done[c.id] ? '<span class="badge-done">erledigt</span>' : ''}</div>
+    </div>
+  `).join('');
+}
+
+function renderHeaderNav(){
+  const nav = document.getElementById('headerNav');
+  nav.innerHTML = chapters.map(c => `<button data-nav="${c.id}" class="${state.done[c.id]?'done':''}" onclick="showView('${c.id}')">${c.num}</button>`).join('');
+}
+
+function updateProgress(){
+  const total = chapters.length;
+  const done = Object.values(state.done).filter(Boolean).length;
+  document.getElementById('progressFill').style.width = (done/total*100) + '%';
+  document.getElementById('progressLabel').textContent = done + ' / ' + total + ' Kapitel';
+  renderHeaderNav();
+  renderStart();
+}
+
+function toggleDone(id, val){
+  state.done[id] = val;
+  updateProgress();
+}
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.view === id));
+  document.querySelectorAll('.header-nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------------- CSS bar charts ---------------- */
+function renderBars(elId, data, opts={}){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const max = opts.max || Math.max(...data.map(d=>d.value));
+  el.innerHTML = data.map(d => {
+    const pct = Math.max(2,(d.value/max*100)).toFixed(1);
+    const deltaHtml = (d.delta!==undefined) ? `<span class="delta ${d.delta>=0?'pos':'neg'}">${d.delta>0?'+':''}${d.delta}%</span>` : '';
+    const valueLabel = d.valueLabel || d.value;
+    return `<div class="bar-row">
+      <div class="bar-label">${d.label}</div>
+      <div class="bar-track"><div class="bar-fill${opts.alt?' alt':''}" style="width:${pct}%"></div></div>
+      <div class="bar-value">${valueLabel}${deltaHtml}</div>
+    </div>`;
+  }).join('');
+}
+
+renderBars('chartTV', [
+  {label:'Fernsehen', value:12896, delta:-4.2, valueLabel:'12.896'},
+  {label:'Zeitungen', value:4838, delta:4.0, valueLabel:'4.838'},
+  {label:'Online', value:3773, delta:1.3, valueLabel:'3.773'},
+  {label:'Außenwerbung', value:2841, delta:8.3, valueLabel:'2.841'},
+  {label:'Publikumszs.', value:1865, delta:-4.1, valueLabel:'1.865'},
+  {label:'Radio', value:1667, delta:1.2, valueLabel:'1.667'},
+  {label:'Kino', value:79, delta:-0.9, valueLabel:'79'},
+]);
+
+renderBars('chartMarkt', [
+  {label:'Internet', value:11.62, delta:16.4, valueLabel:'11,62'},
+  {label:'Fernsehen', value:5.49, delta:12.1, valueLabel:'5,49'},
+  {label:'Postal. Direktw.', value:2.57, delta:-0.6, valueLabel:'2,57'},
+  {label:'Tageszeitungen', value:1.82, delta:6.4, valueLabel:'1,82'},
+  {label:'Fachzeitschr.', value:1.35, delta:-0.5, valueLabel:'1,35'},
+  {label:'Außenwerbung', value:1.07, delta:8.5, valueLabel:'1,07'},
+  {label:'Radio', value:0.79, delta:1.6, valueLabel:'0,79'},
+], {alt:true});
+
+renderBars('chartApps', [
+  {label:'2019', value:255.5, valueLabel:'255,5'},
+  {label:'2020', value:318.5, valueLabel:'318,5'},
+  {label:'2021', value:400.7, valueLabel:'400,7'},
+  {label:'2022', value:469.2, valueLabel:'469,2'},
+  {label:'2023', value:526.2, valueLabel:'526,2'},
+  {label:'2024', value:573.8, valueLabel:'573,8'},
+  {label:'2025', value:613.4, valueLabel:'613,4'},
+]);
+
+renderBars('chartInfGrowth', [
+  {label:'2021', value:13.8, valueLabel:'13,8'},
+  {label:'2022', value:15.2, valueLabel:'15,2'},
+  {label:'2023', value:17.4, valueLabel:'17,4'},
+  {label:'2024', value:19.8, valueLabel:'19,8'},
+  {label:'2025', value:22.2, valueLabel:'22,2'},
+]);
+
+renderBars('chartPP', [
+  {label:'Marke erlebbar', value:70, valueLabel:'70 %'},
+  {label:'Bekanntheit', value:70, valueLabel:'70 %'},
+  {label:'Image verbessern', value:60, valueLabel:'60 %'},
+  {label:'Marke aktualis.', value:37, valueLabel:'37 %'},
+  {label:'Eigenschaften', value:37, valueLabel:'37 %'},
+  {label:'Abverkauf', value:30, valueLabel:'30 %'},
+  {label:'Neueinführung', value:30, valueLabel:'30 %'},
+], {alt:true});
+
+renderBars('chartJugend', [
+  {label:'Werbung ist gekennzeichnet', value:64, valueLabel:'25 % / 39 %'},
+  {label:'Kauf wegen Empfehlung', value:35, valueLabel:'16 % / 19 %'},
+  {label:'Ernsthafte Themen', value:50, valueLabel:'13 % / 37 %'},
+  {label:'Wie gute Freunde', value:26, valueLabel:'7 % / 19 %'},
+  {label:'Möchte Influencer werden', value:18, valueLabel:'6 % / 12 %'},
+], {max:70});
+
+/* ---------------- Wissens-Check Quizzes ---------------- */
+function renderQuiz(elId, title, questions){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.innerHTML = `
+    <div class="quiz-head"><h4>✅ Wissens-Check · ${title}</h4></div>
+    <div class="quiz-score">Sofort-Feedback – kein Eintrag wird gespeichert, einfach ausprobieren.</div>
+    <div class="quiz-body"></div>
+  `;
+  const body = el.querySelector('.quiz-body');
+  questions.forEach((q, qi) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'quiz-q';
+    qDiv.innerHTML = `<p class="q-text">${qi+1}. ${q.q}</p><div class="quiz-opts"></div><div class="quiz-explain"></div>`;
+    const optsWrap = qDiv.querySelector('.quiz-opts');
+    const explainWrap = qDiv.querySelector('.quiz-explain');
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        optsWrap.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+        if(oi === q.correct){ btn.classList.add('correct'); }
+        else { btn.classList.add('wrong'); optsWrap.children[q.correct].classList.add('correct'); }
+        explainWrap.textContent = q.explain;
+        explainWrap.classList.add('show');
+      };
+      optsWrap.appendChild(btn);
+    });
+    body.appendChild(qDiv);
+  });
+}
+
+renderQuiz('quiz_k2', 'Kommunikation im E-Commerce', [
+  {q:'Welches Instrument gehört zur Kategorie „Social Media" (nicht Online-Kommunikation oder Mobile)?',
+   options:['Affiliate-Marketing','Bewertungsportale','Displays/Werbebanner','QR-Code-Marketing'], correct:1,
+   explain:'Bewertungsportale zählen zur Social Media, da Nutzer:innen dort Meinungen austauschen und sich gegenseitig beeinflussen.'},
+  {q:'Was zeigen die Daten zum Werbemarkt vor allem?',
+   options:['Fernsehen wächst am stärksten','Online-Werbung gewinnt kontinuierlich an Bedeutung','Print bleibt stabil','Radio verliert am stärksten'], correct:1,
+   explain:'Sowohl die Brutto- als auch die Netto-Zahlen zeigen: Online wächst, während klassische Medien wie TV und Print tendenziell schrumpfen oder stagnieren.'},
+  {q:'Welches der folgenden ist KEIN Instrument des Onlinemarketings?',
+   options:['Suchmaschinenwerbung','Tag der offenen Tür','E-Mail-Marketing','Affiliate-Marketing'], correct:1,
+   explain:'Der „Tag der offenen Tür" ist eine klassische PR-Maßnahme (siehe Kapitel 3), kein Online-Instrument.'},
+]);
+
+renderQuiz('quiz_k3', 'PR, Sponsoring & Salespromotion', [
+  {q:'Ein Unternehmen schult sein Verkaufspersonal, damit es die PearGlasses besser präsentieren kann. Welches Instrument?',
+   options:['Sales Promotion','Public Relations','Sponsoring'], correct:0,
+   explain:'Schulungen des Verkaufspersonals sind ein klassisches Beispiel für Händlerpromotion, also Sales Promotion.'},
+  {q:'Welches Ziel verfolgt Public Relations in erster Linie?',
+   options:['Umsatz direkt am Verkaufsort steigern','Image und Vertrauen des Unternehmens aufbauen','Eine Zielgruppe über ein Sportevent erreichen'], correct:1,
+   explain:'PR zielt auf Bekanntheit, Image und Glaubwürdigkeit des Unternehmens – nicht auf den unmittelbaren Abverkauf.'},
+  {q:'Welches Beispiel gehört zum Sponsoring?',
+   options:['Preisausschreiben im Laden','Pressekonferenz zu einem neuen Produkt','Finanzielle Unterstützung eines Kunstfestivals'], correct:2,
+   explain:'Sponsoring bedeutet finanzielle Unterstützung von Projekten, Personen oder Institutionen – z. B. eines Kunstfestivals.'},
+]);
+
+renderQuiz('quiz_k4', 'Influencer Marketing & Product Placement', [
+  {q:'Wann muss ein Influencer-Post als Werbung gekennzeichnet werden?',
+   options:['Nur bei Geldzahlung, nicht bei Gratisprodukten','Immer, wenn Honorar oder Gratisprodukte im Spiel sind','Nie, das ist Privatsache der Influencer'], correct:1,
+   explain:'Sowohl Honorare als auch Gratisprodukte begründen eine Kennzeichnungspflicht, z. B. mit „sponsored by".'},
+  {q:'In welcher Sendungsart ist Product Placement grundsätzlich NICHT zulässig?',
+   options:['Spielfilme','Nachrichtensendungen','Musikvideos'], correct:1,
+   explain:'Nachrichten- und Kindersendungen sind explizit von zulässigem Product Placement ausgenommen.'},
+  {q:'Was zeigt die JIM-Studie 2023 zu Jugendlichen und Influencern?',
+   options:['Die meisten kaufen regelmäßig auf Empfehlung','Nur eine Minderheit hat je wegen einer Empfehlung gekauft','Alle Jugendlichen wollen selbst Influencer werden'], correct:1,
+   explain:'Nur 16 % stimmen voll zu, „schon einmal" wegen einer Empfehlung gekauft zu haben – Influencer wirken, aber nicht bei der Mehrheit unmittelbar.'},
+]);
+
+renderQuiz('quiz_k5', 'Vergleichende & irreführende Werbung', [
+  {q:'Wonach richtet sich vor allem, ob eine vergleichende Werbung im Sinne des § 6 UWG vorliegt?',
+   options:['Ob ein Mitbewerber erkennbar gemacht wird','Ob ein Preis genannt wird','Ob ein Logo bunt gestaltet ist'], correct:0,
+   explain:'§ 6 Abs. 1 UWG stellt allein darauf ab, ob ein Mitbewerber unmittelbar oder mittelbar erkennbar gemacht wird.'},
+  {q:'Welche der folgenden Aussagen wäre nach § 6 UWG unlauter?',
+   options:['„Wir sind 10 % günstiger als Marke X, geprüft von Stiftung Warentest."','„Nur wir haben kompetente Mitarbeiter, die Konkurrenz ist unfähig."','„Unser Akku hält laut unabhängigem Test 2 Stunden länger als Marke Y."'], correct:1,
+   explain:'Eine pauschale, nicht nachprüfbare Herabsetzung der Konkurrenz verstößt gegen § 6 Abs. 2 Nr. 2 und 5 UWG. Die anderen Aussagen sind objektiv nachprüfbar und daher zulässig.'},
+  {q:'Was kann ein Mitbewerber bei einem UWG-Verstoß fordern?',
+   options:['Nur eine öffentliche Entschuldigung','Unterlassung und ggf. Schadensersatz','Nichts – das UWG schützt nur Verbraucher:innen'], correct:1,
+   explain:'Nach § 8 UWG können Mitbewerber auf Beseitigung und Unterlassung klagen, bei Vorsatz/Fahrlässigkeit zusätzlich Schadensersatz verlangen.'},
+]);
+
+/* ---------------- Kapitel 1: Werbeplan-Bausteine Mindmap ---------------- */
+const mindmapK1Data = [
+  {tag:'Warum?', title:'Werbeziel', body:'Was soll mit der Werbung erreicht werden? z. B. Bekanntheit steigern, Image aufbauen, Erstkäufe auslösen.'},
+  {tag:'Was?', title:'Werbeobjekt', body:'Für welches Produkt, Sortiment oder Unternehmen wird geworben?'},
+  {tag:'Wer?', title:'Streukreis', body:'Welche Zielgruppe soll erreicht werden? Wird meist aus einer Marktanalyse abgeleitet.'},
+  {tag:'Wo?', title:'Streugebiet', body:'In welchem geografischen Gebiet wird geworben – regional, bundesweit, international?'},
+  {tag:'Wann?', title:'Streuzeit', body:'In welchem Zeitraum läuft die Werbung? Beginn, Dauer, zeitliche Schwerpunkte.'},
+  {tag:'Welche Aussage?', title:'Werbebotschaft', body:'Welcher Inhalt, welche Kernaussage soll bei der Zielgruppe ankommen?'},
+  {tag:'Womit?', title:'Werbeträger', body:'Über welches Medium wird geworben – TV, Print, Radio, Online?'},
+  {tag:'Wie?', title:'Werbemittel', body:'Wie wird die Werbung konkret gestaltet? z. B. 30-Sekunden-Spot, halbseitige Anzeige.'},
+  {tag:'Wieviel?', title:'Werbeetat', body:'Wie hoch ist das zur Verfügung stehende Budget, und wie wird es verteilt?'},
+];
+const mindmapK1El = document.getElementById('mindmapK1');
+if(mindmapK1El){
+  mindmapK1El.innerHTML = mindmapK1Data.map(n => `
+    <div class="node" onclick="this.classList.toggle('open')">
+      <div class="node-tag">${n.tag}</div>
+      <div class="node-title">${n.title}</div>
+      <div class="node-body">${n.body}</div>
+    </div>
+  `).join('');
+}
+
+const k1Rows = document.getElementById('k1_rows');
+if(k1Rows){
+  const bausteine = ['Werbeziel','Werbeobjekt','Streukreis','Streugebiet','Streuzeit','Werbebotschaft','Werbeträger','Werbemittel','Werbeetat'];
+  const fragen = [
+    'Für welches Produkt wird geworben?',
+    'Warum wird geworben?',
+    'Wer soll erreicht werden?',
+    'In welchem Gebiet wird geworben?',
+    'In welchem Zeitraum wird geworben?',
+    'Welche Aussage soll vermittelt werden?',
+    'Über welches Medium wird geworben?',
+    'Wie wird die Werbung konkret gestaltet?',
+    'Wie hoch ist das Budget?',
+  ];
+  k1Rows.innerHTML = fragen.map((f,i) => `
+    <div class="field-row pair">
+      <input type="text" value="${f}" readonly style="background:#F1EEE6; flex:1.4;">
+      <select id="k1_z${i}" style="flex:1;">
+        <option value="">Baustein wählen</option>
+        ${bausteine.map(b => `<option value="${b}">${b}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+}
+
+/* ---------------- Calculation-check exercises ---------------- */
+function renderCalc(elId, title, items){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.innerHTML = `<h4>🧮 Wiederholungsaufgabe 2 · ${title}</h4>`;
+  items.forEach((it, idx) => {
+    const div = document.createElement('div');
+    div.className = 'calc-item';
+    div.innerHTML = `
+      <p>${it.label}</p>
+      <div class="calc-row">
+        <input type="text" id="calc_${elId}_${idx}" placeholder="Antwort in €">
+        <button type="button">Prüfen</button>
+        <span class="calc-result"></span>
+      </div>
+      <div class="calc-explain"></div>
+    `;
+    const input = div.querySelector('input');
+    const btn = div.querySelector('button');
+    const result = div.querySelector('.calc-result');
+    const explain = div.querySelector('.calc-explain');
+    btn.onclick = () => {
+      const raw = input.value.replace(/[.\s€]/g,'').replace(',', '.');
+      const val = parseFloat(raw);
+      if(!isNaN(val) && Math.abs(val - it.answer) < it.answer*0.01 + 1){
+        result.textContent = '✓ richtig';
+        result.className = 'calc-result ok';
+      } else {
+        result.textContent = '✗ nicht ganz';
+        result.className = 'calc-result bad';
+      }
+      explain.textContent = it.explain;
+      explain.classList.add('show');
+    };
+    el.appendChild(div);
+  });
+}
+
+renderCalc('calc_k1', 'Werbeetat berechnen', [
+  {label:'Ein Unternehmen erzielt einen Jahresumsatz von 180.000.000 €. Der Werbeetat beträgt 4 % des Umsatzes. Wie hoch ist der Werbeetat in Euro?',
+   answer:7200000, explain:'180.000.000 € × 4 % = 7.200.000 €.'},
+  {label:'Von diesem Werbeetat sollen 60 % für die Markteinführung eines neuen Produkts verwendet werden. Wie viel Euro stehen dafür zur Verfügung?',
+   answer:4320000, explain:'7.200.000 € × 60 % = 4.320.000 €.'},
+]);
+
+renderQuiz('quiz_k1', 'Werbeplan – Wiederholung', [
+  {q:'Welcher Baustein des Werbeplans beantwortet die Frage „Wer soll erreicht werden?"',
+   options:['Werbeobjekt','Streukreis','Werbeträger'], correct:1,
+   explain:'Der Streukreis beschreibt die Zielgruppe, die mit der Werbung erreicht werden soll.'},
+  {q:'Ein Unternehmen entscheidet sich für eine halbseitige Farbanzeige in einer Zeitschrift. Um welchen Baustein geht es hier konkret?',
+   options:['Werbemittel','Werbeträger','Werbebotschaft'], correct:0,
+   explain:'Das Werbemittel ist die konkrete Gestaltung – hier die halbseitige Farbanzeige. Die Zeitschrift selbst wäre der Werbeträger.'},
+  {q:'Warum lohnt es sich, vor der Erstellung eines Werbeplans eine Marktanalyse durchzuführen?',
+   options:['Um den Streukreis realistisch einzugrenzen','Weil das gesetzlich vorgeschrieben ist','Um die Werbebotschaft rechtlich prüfen zu lassen'], correct:0,
+   explain:'Eine Marktanalyse liefert Daten zu Alter, Einkommen oder Vorlieben der Zielgruppe – Grundlage für einen realistischen Streukreis.'},
+]);
+
+/* ---------------- Kapitel 3: dynamic 5-row proposal table ---------------- */
+const k3Rows = document.getElementById('k3_rows');
+for(let i=1;i<=5;i++){
+  const row = document.createElement('div');
+  row.className = 'field-row pair';
+  row.innerHTML = `
+    <input type="text" id="k3_v${i}" placeholder="Vorschlag ${i}">
+    <select id="k3_z${i}">
+      <option value="">Zuordnung</option>
+      <option value="Sales Promotion">Sales Promotion</option>
+      <option value="Public Relations">Public Relations</option>
+      <option value="Sponsoring">Sponsoring</option>
+    </select>`;
+  k3Rows.appendChild(row);
+}
+
+/* ---------------- Kapitel 5: mindmap nodes ---------------- */
+const mindmapData = [
+  {tag:'§§ 1, 3', title:'Ziel und Begriff', body:'Schützt Mitbewerber, Verbraucher:innen und die Allgemeinheit vor unlauteren geschäftlichen Handlungen und sichert einen unverfälschten Wettbewerb.'},
+  {tag:'§ 4', title:'Unlautere Wettbewerbshandlungen', body:'z. B. gezielte Behinderung von Mitbewerbern, Verstoß gegen Marktverhaltensregeln.'},
+  {tag:'§ 5', title:'Irreführende Werbung', body:'Werbung mit unwahren oder täuschenden Angaben, z. B. zu Eigenschaften, Preisen oder der Herkunft eines Produkts.'},
+  {tag:'§ 6', title:'Unlautere vergleichende Werbung', body:'Vergleiche mit Mitbewerbern, die nicht objektiv, nachprüfbar oder sachlich sind – siehe Fallbeispiel oben.'},
+  {tag:'§ 7', title:'Unzumutbare Belästigungen', body:'z. B. unerwünschte Werbeanrufe, Spam-E-Mails ohne Einwilligung.'},
+  {tag:'§ 8', title:'Rechtsfolgen', body:'Mitbewerber können auf Beseitigung und Unterlassung klagen; bei Vorsatz oder Fahrlässigkeit zusätzlich Schadensersatz verlangen.'},
+];
+document.getElementById('mindmapNodes').innerHTML = mindmapData.map((n,i) => `
+  <div class="node" onclick="this.classList.toggle('open')">
+    <div class="node-tag">${n.tag} UWG</div>
+    <div class="node-title">${n.title}</div>
+    <div class="node-body">${n.body}</div>
+  </div>
+`).join('');
+
+/* ---------------- Download answers ---------------- */
+function val(id){ const el = document.getElementById(id); return el ? (el.value || '–') : '–'; }
+function downloadAnswers(){
+  let out = 'KOMMUNIKATIONSPOLITIK DER PEAR GMBH – MEINE ANTWORTEN\\n';
+  out += '========================================================\\n\\n';
+  out += 'KAPITEL 1 – Werbeplan (Wiederholung)\\n--------------------------------------------------------\\n';
+  const k1Fragen = ['Produkt','Warum','Wer','Gebiet','Zeitraum','Aussage','Medium','Gestaltung','Budget'];
+  k1Fragen.forEach((f,i) => { out += f + ': ' + val('k1_z'+i) + '\\n'; });
+  out += '\\n';
+
+  out += 'KAPITEL 2 – Kommunikation im E-Commerce\\n--------------------------------------------------------\\n';
+  out += 'Analyse:\\n' + val('k2_analyse') + '\\n\\n';
+  out += 'Vorschlag 1: ' + val('k2_v1') + '\\n';
+  out += 'Vorschlag 2: ' + val('k2_v2') + '\\n';
+  out += 'Vorschlag 3: ' + val('k2_v3') + '\\n\\n';
+
+  out += 'KAPITEL 3 – PR, Sponsoring, Salespromotion\\n--------------------------------------------------------\\n';
+  for(let i=1;i<=5;i++){
+    out += 'Vorschlag ' + i + ': ' + val('k3_v'+i) + '  →  ' + val('k3_z'+i) + '\\n';
+  }
+  out += '\\n';
+
+  out += 'KAPITEL 4 – Influencer Marketing & Product Placement\\n--------------------------------------------------------\\n';
+  out += 'Entscheidung: ' + val('k4_entscheidung') + '\\n';
+  out += 'Begründung:\\n' + val('k4_begruendung') + '\\n\\n';
+  out += 'Konkreter Vorschlag:\\n' + val('k4_vorschlag') + '\\n\\n';
+
+  out += 'KAPITEL 5 – Vergleichende & irreführende Werbung\\n--------------------------------------------------------\\n';
+  out += 'Aufgabe 1 – Werbemaßnahme 1:\\n' + val('k5_a1') + '\\n\\n';
+  out += 'Aufgabe 1 – Werbemaßnahme 2:\\n' + val('k5_a2') + '\\n\\n';
+  out += 'Aufgabe 2 – Werbemaßnahme 1:\\n' + val('k5_b1') + '\\n\\n';
+  out += 'Aufgabe 2 – Werbemaßnahme 2:\\n' + val('k5_b2') + '\\n';
+
+  const blob = new Blob([out], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'PearGlasses_Kommunikationspolitik_Antworten.txt';
+  a.click();
+}
+
+updateProgress();
+</script>
+</body>
+</html>
